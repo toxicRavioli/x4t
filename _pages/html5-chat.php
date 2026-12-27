@@ -14,9 +14,9 @@ foreach ($owned as $power) {
 }
 $socketHost = isset($config->info['connect_ip']) ? $config->info['connect_ip'] : $config->info['server_ip'];
 $socketPort = isset($config->info['server_pt']) ? $config->info['server_pt'] : $config->info['server_pt'];
-$socketScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'wss://' : 'ws://';
+$socketUrl = defined('X4T_WEBSOCKET_URL') ? X4T_WEBSOCKET_URL : ('ws://' . $socketHost . ':' . (int) $socketPort . '/');
 $payload = array(
-    'socketUrl' => $socketScheme . $socketHost . ':' . (int) $socketPort . '/',
+    'socketUrl' => $socketUrl,
     'chatId' => (int) $chat[0]['id'],
     'room' => (string) $chat[0]['name'],
     'user' => array(
